@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <GuiDefinition 
   xmlns="www.iric.net/GuiDefinition/1.0"
-  name="prepost" caption="iRIC v4 (develop)" version="4.1.1.7171" release="2026.11.27"
+  name="prepost" caption="iRIC v4 (develop)" version="4.1.1.7172" release="2026.12.07"
   copyright="iRIC Organization" essential="true"
-  github-sha1="635e09074b6e8421968d58cc37e6674801d986f2"
-  iriclib-github-sha1="635e09074b6e8421968d58cc37e6674801d986f2"
+  github-sha1="c7122bed95e1868afa8fe6d3b33d9f92511eb6db"
+  iriclib-github-sha1="c7122bed95e1868afa8fe6d3b33d9f92511eb6db"
 >
 </GuiDefinition>
