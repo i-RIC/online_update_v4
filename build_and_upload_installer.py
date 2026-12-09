@@ -1,5 +1,8 @@
 import csv
 import ftplib
+import hashlib
+import json
+import urllib.request
 import os
 import subprocess
 import glob
@@ -99,6 +102,52 @@ def upload_to_ftp(version):
     ftp.quit()
 
 
+# 新サイト（i-ric.org）のオフライン版ページ（/download/offline）への登録（2026-12-09 追加）。
+# 旧サーバーの /installer/ は i-ric.org の移行で公開されなくなったため、こちらが公開先になる。
+#   環境変数 IRIC_SITE_TOKEN … 新サイトの OFFLINE_INSTALLER_TOKEN と同じ値（必須）
+#   環境変数 IRIC_SITE_URL   … 既定は https://i-ric.org
+# 手順: 署名付き URL をもらう → 2 ファイルをアップロード → 版を登録（登録した時点でページに出る）
+def _site_api(payload):
+    base = os.environ.get('IRIC_SITE_URL', 'https://i-ric.org').rstrip('/')
+    req = urllib.request.Request(
+        base + '/api/offline-installer',
+        data=json.dumps(payload).encode('utf-8'),
+        headers={'Content-Type': 'application/json',
+                 'Authorization': 'Bearer ' + os.environ['IRIC_SITE_TOKEN']},
+        method='POST')
+    with urllib.request.urlopen(req, timeout=120) as r:
+        return json.load(r)
+
+
+def _sha256(path):
+    h = hashlib.sha256()
+    with open(path, 'rb') as f:
+        for chunk in iter(lambda: f.read(1 << 20), b''):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def upload_to_site(version, release_date):
+    uploads = _site_api({'action': 'prepare', 'version': version})['uploads']
+    sha = {}
+    for u in uploads:
+        path = u['name']
+        content_type = 'text/plain; charset=utf-8' if path.endswith('.txt') else 'application/octet-stream'
+        with open(path, 'rb') as f:
+            req = urllib.request.Request(
+                u['url'], data=f, method='PUT',
+                headers={'Content-Type': content_type,
+                         'Content-Length': str(os.path.getsize(path)),
+                         'x-upsert': 'true'})
+            with urllib.request.urlopen(req, timeout=3600) as r:
+                r.read()
+        sha[path] = _sha256(path)
+        print('  uploaded', path)
+    res = _site_api({'action': 'publish', 'version': version,
+                     'release_date': release_date, 'sha256': sha})
+    print('  published:', res.get('page'))
+
+
 def main():
     version = os.environ.get('VERSION')
     release_date = os.environ.get('RELEASE_DATE')
@@ -111,8 +160,12 @@ def main():
     make_solver_versions(version)
     print('Make index.html')
     update_index_html()
-    print('Uploading to FTP server')
-    upload_to_ftp(version)
+    print('Uploading to i-ric.org (offline installer page)')
+    upload_to_site(version, release_date)
+    # 旧サーバー（Xserver）への FTP は控えとして続ける。FTP_PASSWORD が無ければ飛ばす
+    if os.environ.get('FTP_PASSWORD'):
+        print('Uploading to FTP server (old server, backup)')
+        upload_to_ftp(version)
 
 
 if __name__ == "__main__":
