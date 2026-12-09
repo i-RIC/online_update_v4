@@ -751,17 +751,17 @@
   <Name>gui.prepost</Name>
   <DisplayName>iRIC v4 (release)</DisplayName>
   <Description>iRIC Main GUI</Description>
-  <Version>4.2.1.6987</Version>
-  <ReleaseDate>2026-12-07</ReleaseDate>
+  <Version>4.2.1.6988</Version>
+  <ReleaseDate>2026-12-09</ReleaseDate>
   <SortingPriority>100</SortingPriority>
   <ForcedInstallation>true</ForcedInstallation>
   <Script>installscript.qs</Script>
-  <UpdateFile OS="Any" UncompressedSize="46321184" CompressedSize="6278494" />
+  <UpdateFile OS="Any" UncompressedSize="47028800" CompressedSize="6345269" />
   <DownloadableArchives>languages.7z,content.7z</DownloadableArchives>
   <Licenses>
-   <License file="LICENSE" name="MIT License" />
+   <License name="MIT License" file="LICENSE" />
   </Licenses>
-  <SHA1>2b04d9dda9688a823ae3fd7d31b6a42aa5566305</SHA1>
+  <SHA1>c9b0296269340bd91317e7e43f83624dbda6dad5</SHA1>
  </PackageUpdate>
  <PackageUpdate>
   <Name>miniconda</Name>
@@ -774,9 +774,9 @@
   <SortingPriority>100</SortingPriority>
   <ForcedInstallation>false</ForcedInstallation>
   <Script>installscript.qs</Script>
-  <UpdateFile OS="Any" UncompressedSize="130401071" CompressedSize="91073934" />
+  <UpdateFile OS="Any" UncompressedSize="130401071" CompressedSize="91073930" />
   <DownloadableArchives>content.7z</DownloadableArchives>
-  <SHA1>9700b9fdddfc6e71d00783dac04cdb18565b61b2</SHA1>
+  <SHA1>c3e3b2d5a3b62889a56ae3e25f954663d5db4840</SHA1>
  </PackageUpdate>
  <PackageUpdate>
   <Name>sdk</Name>
@@ -788,8 +788,8 @@
   <SortingPriority>10</SortingPriority>
   <ForcedInstallation>false</ForcedInstallation>
   <Script>installscript.qs</Script>
-  <UpdateFile OS="Any" UncompressedSize="29366457" CompressedSize="3050181" />
+  <UpdateFile OS="Any" UncompressedSize="29393673" CompressedSize="3061815" />
   <DownloadableArchives>c.7z,fortran.7z,python.7z</DownloadableArchives>
-  <SHA1>8b03fcc476b6e435c15270158770a909470b7edd</SHA1>
+  <SHA1>5e38f8d4262c898a51399fe94705544b489139bd</SHA1>
  </PackageUpdate>
 </Updates>
